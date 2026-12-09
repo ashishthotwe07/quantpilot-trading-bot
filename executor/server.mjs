@@ -63,7 +63,7 @@ const server = http.createServer(async (req, res) => {
 
     const form = new URLSearchParams({
       exchange: "NSE", tradingsymbol: symbol, transaction_type: side,
-      quantity: String(qty), product: "CNC", order_type: "LIMIT",
+      quantity: String(qty), product: "MIS", order_type: "LIMIT",
       price: String(limitPrice), validity: "DAY", disclosed_quantity: "0",
       trigger_price: "0", squareoff: "0", stoploss: "0", trailing_stoploss: "0",
       variety: "regular",
