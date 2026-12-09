@@ -48,7 +48,7 @@ export default function Home() {
     <main className="shell">
       <header className="topbar">
         <div className="brand"><div className="brandMark">Q</div><div><strong>QUANTPILOT</strong><span>PERSONAL ALGO TERMINAL</span></div></div>
-        <div className="topRight"><span className="mode">LIVE DATA · BROKER CONNECTED ONLY</span><button onClick={refresh} disabled={loading}>{loading ? "Refreshing…" : "Refresh data"}</button></div>
+        <div className="topRight"><span className="mode">LIVE DATA · BROKER CONNECTED ONLY</span><div className="actions"><a className="login" href="/api/kite/login">Connect Zerodha</a><button onClick={refresh} disabled={loading}>{loading ? "Refreshing…" : "Refresh data"}</button></div></div>
       </header>
 
       <section className="hero">
