@@ -1,2 +1,5 @@
-import Dashboard from "@/components/Dashboard";
-export default function Home(){ return <Dashboard/>; }
+import KiteDashboard from "@/components/KiteDashboard";
+
+export default function Home() {
+  return <KiteDashboard />;
+}
