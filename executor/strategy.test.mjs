@@ -13,7 +13,7 @@ function candles(lastClose, lastHigh, lastLow, lastVolume) {
   }
   rows.push({
     timestamp: new Date(start + 13 * 5 * 60_000).toISOString(),
-    open: 101, high: lastHigh, low: lastLow, close: lastClose, volume: lastVolume,
+    open: Math.min(lastHigh, Math.max(lastLow, 101)), high: lastHigh, low: lastLow, close: lastClose, volume: lastVolume,
   });
   return rows;
 }
