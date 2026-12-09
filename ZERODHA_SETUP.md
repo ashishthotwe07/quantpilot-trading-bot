@@ -31,14 +31,16 @@ Never use NEXT_PUBLIC_ for secrets. Never commit real credentials.
 4. Register the VPS static outbound IP with Zerodha.
 5. Keep `LIVE_TRADING_ENABLED=false` until the account, order flow, duplicate handling, risk limits and broker-side order statuses have been tested.
 
+Run the strategy unit tests with `npm run test:strategy`.
+
 Run locally:
 ```bash
 node executor/server.mjs
 ```
 
 ## Important limitations
-- This is broker connectivity and guarded manual limit-order routing, not an autonomous profitable strategy.
-- No trading strategy is activated. Automated strategy selection, backtesting, market-hours scheduling, persistent audit storage, streaming and alerting must be designed and validated before autonomous trading.
+- The executor is configured for NSE intraday MIS limit orders, but live routing remains disabled by default. The ORB + VWAP module evaluates completed candles and returns BUY/SELL/WAIT signals only; it does not place orders. No strategy edge or profitability has been established.
+- The initial ORB + VWAP evaluator is a signal-only component, not an autonomous trading system. Historical backtesting, market-hours scheduling, persistent audit storage, streaming, alerts, position sizing, stop management and broker reconciliation are still required before autonomous execution.
 - Zerodha access tokens are trading-day scoped; reconnect through Kite each trading day.
 - A submitted order is not necessarily filled. Verify the final status in the Zerodha order book.
 - The in-memory idempotency cache resets when the executor restarts. Use persistent storage before production automation.
