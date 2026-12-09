@@ -1,21 +1,18 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { kiteSessionCookie, sealToken } from "@/lib/kite-session";
 
 export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
-  const url = new URL(request.url);
-  const requestToken = url.searchParams.get("request_token");
-  const returnedState = url.searchParams.get("state");
-  const expectedState = request.cookies.get("qp_kite_oauth_state")?.value || "";
+  const requestToken = request.nextUrl.searchParams.get("request_token");
+  const action = request.nextUrl.searchParams.get("action");
+  const status = request.nextUrl.searchParams.get("status");
+  const loginStarted = Boolean(request.cookies.get("qp_kite_oauth_state")?.value);
   const apiKey = process.env.KITE_API_KEY;
   const apiSecret = process.env.KITE_API_SECRET;
 
-  const validState = Boolean(returnedState && expectedState &&
-    returnedState.length === expectedState.length &&
-    timingSafeEqual(Buffer.from(returnedState), Buffer.from(expectedState)));
-  if (!validState || !requestToken || !apiKey || !apiSecret || !process.env.APP_ENCRYPTION_KEY) {
+  if (!loginStarted || !requestToken || !apiKey || !apiSecret || !process.env.APP_ENCRYPTION_KEY || status === "error" || (action && action !== "login")) {
     return NextResponse.json({ error: "Kite login could not be verified. Restart the login process." }, { status: 400 });
   }
 
